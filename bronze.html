@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Certificação Bronze - Formação Inicial de Professores SESI para uso do Blueberry Math.">
+  <meta name="keywords" content="Blueberry Math, SESI, certificação bronze, formação, educação, professores">
+  <meta name="author" content="Oneclick">
+  
+  <title>Certificação Bronze | Trilha de Formação Blueberry</title>
+  
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para ícones -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+  
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- ============================================================ -->
+  <!-- FIREBASE SDK - Scripts obrigatórios -->
+  <!-- ============================================================ -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  
+  <!-- ============================================================ -->
+  <!-- BLUEBERRY BACKEND - Sistema de certificação -->
+  <!-- ============================================================ -->
+  <script src="js/blueberry-backend.js"></script>
+  
+  <!-- ============================================================ -->
+  <!-- PROTEÇÃO DE ROTA - Exigir login -->
+  <!-- ============================================================ -->
+  <script>
+    // Verificar se usuário está logado
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof window.blueberry !== 'undefined') {
+        window.blueberry.requireAuth('login.html');
+      }
+    });
+  </script>
+</head>
+<body>
+  
+  <!-- Skip Link para Acessibilidade -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ============================================
+       HEADER E NAVEGAÇÃO
+       ============================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        
+        <!-- Logos e Branding -->
+        <div class="header-brand">
+          <div class="header-logos">
+            <img src="images/logos/logo-blueberry.png" alt="Blueberry Math" class="logo-img logo-blueberry">
+            <span class="logo-separator">+</span>
+            <img src="images/logos/logo-sesi.png" alt="SESI - Serviço Social da Indústria" class="logo-img logo-sesi">
+          </div>
+          <p class="header-tagline">Educação & Tecnologia</p>
+        </div>
+
+        <!-- Navegação Principal -->
+        <nav class="main-nav" aria-label="Navegação principal">
+          <ul class="main-nav-list">
+            <li><a href="index.html" class="main-nav-link">Início</a></li>
+            <li><a href="bronze.html" class="main-nav-link active" aria-current="page">Bronze</a></li>
+            <li>
+              <a href="prata.html" class="main-nav-link disabled" data-level="prata" aria-disabled="true">
+                Prata
+              </a>
+            </li>
+            <li>
+              <a href="ouro.html" class="main-nav-link disabled" data-level="ouro" aria-disabled="true">
+                Ouro
+              </a>
+            </li>
+            <li><a href="suporte.html" class="main-nav-link">Suporte</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- CABEÇALHO DA CERTIFICAÇÃO -->
+    <section class="section section-bg-light" style="padding-top: 3rem; padding-bottom: 2rem;">
+      <div class="container container-narrow">
+        
+        <!-- Badges e Meta -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+          <span class="badge badge-bronze">Bronze</span>
+          <span class="badge badge-required">Obrigatória</span>
+          <span class="badge" style="background: var(--neutral-200); color: var(--neutral-800);">
+            <i class="far fa-clock"></i> 3h a 4h
+          </span>
+        </div>
+
+        <!-- Título Principal -->
+        <h1 style="margin-bottom: 1rem;">Certificação Bronze</h1>
+        <p class="text-lg text-muted" style="margin-bottom: 2rem;">
+          Formação Inicial de Professores SESI
+        </p>
+
+        <!-- Progresso (se implementado) -->
+        <div class="callout callout-info" style="display: flex; align-items: center; gap: 1rem;">
+          <i class="fas fa-info-circle" style="font-size: 1.5rem; flex-shrink: 0;"></i>
+          <div>
+            <strong>Certificação de Entrada Obrigatória</strong>
+            <p class="mb-0">Esta é a primeira etapa da trilha de formação. Todos os professores devem completá-la para acessar os níveis Prata e Ouro.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FINALIDADE E PÚBLICO-ALVO -->
+    <section class="section section-bg-white">
+      <div class="container container-narrow">
+        
+        <h2>
+          <i class="fas fa-bullseye" style="color: var(--primary-blue); margin-right: 0.5rem;"></i>
+          Finalidade e Público-alvo
+        </h2>
+
+        <div class="grid grid-2-col" style="gap: 2rem;">
+          
+          <!-- Finalidade -->
+          <div>
+            <h3 style="font-size: var(--font-size-lg); color: var(--primary-blue); margin-bottom: 1rem;">
+              <i class="fas fa-target"></i> Finalidade
+            </h3>
+            <p>
+              Esta certificação oferece <strong>onboarding técnico e pedagógico inicial</strong> para uso do Blueberry Math no contexto das escolas SESI.
+            </p>
+            <p>
+              Você aprenderá a navegar pela plataforma, compreender sua proposta pedagógica e aplicar seus recursos básicos em sala de aula de forma efetiva.
+            </p>
+          </div>
+
+          <!-- Público-alvo -->
+          <div>
+            <h3 style="font-size: var(--font-size-lg); color: var(--primary-blue); margin-bottom: 1rem;">
+              <i class="fas fa-users"></i> Público-alvo
+            </h3>
+            <p>
+              <strong>Professores SESI iniciantes</strong> no uso da plataforma Blueberry Math.
+            </p>
+            <p>
+              Não é necessária experiência prévia com a ferramenta. A formação foi desenhada para acolher professores de todos os níveis de familiaridade com tecnologias educacionais.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMPETÊNCIAS DESENVOLVIDAS -->
+    <section class="section section-bg-light">
+      <div class="container container-narrow">
+        
+        <h2>
+          <i class="fas fa-graduation-cap" style="color: var(--primary-blue); margin-right: 0.5rem;"></i>
+          Competências Desenvolvidas
+        </h2>
+
+        <p class="text-lg mb-lg">
+          Ao concluir esta certificação, você será capaz de:
+        </p>
+
+        <div class="grid grid-2-col" style="gap: 1.5rem;">
+          
+          <!-- Competência 1 -->
+          <div class="card" style="background: var(--white); border-left: 4px solid var(--primary-blue);">
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="background: var(--primary-blue-lightest); color: var(--primary-blue); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 1.25rem;">
+                1
+              </div>
+              <div>
+                <h3 style="font-size: var(--font-size-md); margin-bottom: 0.5rem;">
+                  Compreender o papel do Blueberry no contexto pedagógico SESI
+                </h3>
+                <p class="text-muted mb-0">
+                  Entender como a plataforma se alinha aos objetivos educacionais da rede SESI e sua proposta de ensino de matemática.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Competência 2 -->
+          <div class="card" style="background: var(--white); border-left: 4px solid var(--primary-blue);">
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="background: var(--primary-blue-lightest); color: var(--primary-blue); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 1.25rem;">
+                2
+              </div>
+              <div>
+                <h3 style="font-size: var(--font-size-md); margin-bottom: 0.5rem;">
+                  Navegar pela plataforma com autonomia
+                </h3>
+                <p class="text-muted mb-0">
+                  Dominar a interface, menus, recursos principais e ferramentas essenciais para o dia a dia em sala de aula.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Competência 3 -->
+          <div class="card" style="background: var(--white); border-left: 4px solid var(--primary-blue);">
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="background: var(--primary-blue-lightest); color: var(--primary-blue); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 1.25rem;">
+                3
+              </div>
+              <div>
+                <h3 style="font-size: var(--font-size-md); margin-bottom: 0.5rem;">
+                  Aplicar recursos básicos em sala de aula
+                </h3>
+                <p class="text-muted mb-0">
+                  Utilizar atividades, exercícios e ferramentas de acompanhamento para enriquecer suas aulas de matemática.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Competência 4 -->
+          <div class="card" style="background: var(--white); border-left: 4px solid var(--primary-blue);">
+            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+              <div style="background: var(--primary-blue-lightest); color: var(--primary-blue); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: bold; font-size: 1.25rem;">
+                4
+              </div>
+              <div>
+                <h3 style="font-size: var(--font-size-md); margin-bottom: 0.5rem;">
+                  Identificar e reportar problemas técnicos
+                </h3>
+                <p class="text-muted mb-0">
+                  Saber como solicitar suporte, reportar erros e acessar recursos de ajuda quando necessário.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tip Box -->
+        <aside class="tip-box mt-xl">
+          <div class="tip-box-header">
+            <i class="fas fa-lightbulb tip-box-icon"></i>
+            <h3 class="tip-box-title">Dica do Especialista</h3>
+          </div>
+          <div class="tip-box-content">
+            <p>
+              <strong>Pratique durante a formação:</strong> A melhor forma de dominar a plataforma é explorá-la ativamente. Reserve momentos durante os módulos para testar recursos, criar atividades de exemplo e simular o uso em sala. Suas descobertas serão valiosas para seus alunos.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- MÓDULOS DE TREINAMENTO EM VÍDEO -->
+    <section class="section section-bg-white">
+      <div class="container container-narrow">
+        
+        <h2>
+          <i class="fas fa-play-circle" style="color: var(--primary-blue); margin-right: 0.5rem;"></i>
+          Módulos de Treinamento em Vídeo
+        </h2>
+
+        <p class="text-lg mb-lg">
+          Assista aos vídeos na sequência para uma experiência de aprendizagem completa. 
+          Cada módulo inclui demonstrações práticas e exemplos de aplicação em sala de aula.
+        </p>
+
+        <!-- Accordion de Módulos -->
+        <div class="accordion">
+
+          <!-- MÓDULO 1 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" data-module="1">
+              <div class="accordion-title">
+                <span class="module-number">1</span>
+                <h3 class="accordion-title-text">Explicação Conceitual do Produto</h3>
+              </div>
+              <div class="accordion-meta">
+                <span class="module-status not-started">
+                  <i class="far fa-circle"></i> Não iniciado
+                </span>
+                <span class="accordion-duration">
+                  <i class="far fa-clock"></i> 25 min
+                </span>
+                <i class="fas fa-chevron-down accordion-icon"></i>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                
+                <!-- Container de Vídeo -->
+                <div class="video-container">
+                  <iframe src="https://www.youtube.com/embed/tt9eSCE9J6Q?si=xMbKcrzHmxq5ucu0" 
+                          title="Módulo 1: Introdução ao Blueberry Math" 
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                          referrerpolicy="strict-origin-when-cross-origin"
+                          allowfullscreen>
+                  </iframe>
+                </div>
+
+                <!-- Descrição do Módulo -->
+                <div class="module-description">
+                  <p>
+                    <strong>Objetivo central:</strong> Gerar cristalização real em matemática no 7º ano — não apenas exposição, 
+                    mas retenção, fluência, redução de gaps e capacidade de transferência.
+                  </p>
+                  <p>
+                    <strong>Princípio norteador:</strong> "Pouco por dia, todo dia" → prática distribuída supera estudo massificado.
+                  </p>
+                </div>
+
+                <!-- Objetivos do Módulo -->
+                <div class="module-objectives">
+                  <h4><i class="fas fa-bullseye"></i> O que você aprenderá:</h4>
+                  <ul>
+                    <li>Entender o conceito de cristalização de conhecimento matemático</li>
+                    <li>Compreender por que prática distribuída funciona melhor que estudo massificado</li>
+                    <li>Identificar os pilares de retenção, fluência e transferência</li>
+                    <li>Reconhecer como o Blueberry reduz gaps de aprendizagem</li>
+                  </ul>
+                </div>
+
+                <!-- Ações do Módulo -->
+                <div class="module-actions">
+                  <button class="btn btn-primary btn-mark-watched" data-module="1">
+                    <i class="fas fa-check"></i> Marcar como Assistido
+                  </button>
+                  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <a href="downloads/materiais-apoio/modulo-1-slides.pdf" class="btn btn-secondary" download="Modulo-1-Blueberry-Slides.pdf">
+                      <i class="fas fa-download"></i> Slides
+                    </a>
+                    <a href="downloads/materiais-apoio/modulo-1-planos-aula-premium.pdf" class="btn btn-secondary" download="Blueberry-Planos-Aula-Premium.pdf">
+                      <i class="fas fa-file-pdf"></i> Planos de Aula Premium
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- MÓDULO 2 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" data-module="2">
+              <div class="accordion-title">
+                <span class="module-number">2</span>
+                <h3 class="accordion-title-text">Protocolo e Indicadores de Sucesso</h3>
+              </div>
+              <div class="accordion-meta">
+                <span class="module-status not-started">
+                  <i class="far fa-circle"></i> Não iniciado
+                </span>
+                <span class="accordion-duration">
+                  <i class="far fa-clock"></i> 30 min
+                </span>
+                <i class="fas fa-chevron-down accordion-icon"></i>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                
+                <!-- Container de Vídeo -->
+                <div class="video-container">
+                  <!-- Adicione seu vídeo aqui usando uma das opções acima -->
+                  <div class="video-placeholder">
+                    <i class="fas fa-video video-placeholder-icon"></i>
+                    <p class="video-placeholder-text">
+                      <strong>Vídeo em Breve</strong><br>
+                      Grave seu treinamento e adicione o link aqui
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Descrição do Módulo -->
+                <div class="module-description">
+                  <p>
+                    Neste módulo, você conhecerá os indicadores que norteiam o sucesso do uso do Blueberry, 
+                    além do protocolo de implementação nas duas fases principais: Aquecimento e Ano Corrente.
+                  </p>
+                </div>
+
+                <!-- Objetivos do Módulo -->
+                <div class="module-objectives">
+                  <h4><i class="fas fa-bullseye"></i> O que você aprenderá:</h4>
+                  <ul>
+                    <li>Compreender os 3 indicadores principais: Adesão (≥60 min/semana), Domínio (≥70% proficiência), Retenção (≥60% após 7 dias)</li>
+                    <li>Entender a Fase 1 (Aquecimento – 3 meses): 70% pré-requisitos + 30% 7º ano</li>
+                    <li>Entender a Fase 2 (Ano corrente): 70% conteúdo 7º ano + 30% revisão espaçada</li>
+                    <li>Aplicar a rotina diária: 15 min, Seg–Sex</li>
+                    <li>Reconhecer a importância de não chutar (chute destrói evidência de dados)</li>
+                  </ul>
+                </div>
+
+                <!-- Ações do Módulo -->
+                <div class="module-actions">
+                  <button class="btn btn-primary btn-mark-watched" data-module="2">
+                    <i class="fas fa-check"></i> Marcar como Assistido
+                  </button>
+                  <a href="downloads/materiais-apoio/modulo-2-slides.pdf" class="btn btn-secondary" download="Modulo-2-Blueberry-Slides.pdf">
+                    <i class="fas fa-download"></i> Baixar Slides do Módulo
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- MÓDULO 3 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" data-module="3">
+              <div class="accordion-title">
+                <span class="module-number">3</span>
+                <h3 class="accordion-title-text">Navegação Guiada na Plataforma</h3>
+              </div>
+              <div class="accordion-meta">
+                <span class="module-status not-started">
+                  <i class="far fa-circle"></i> Não iniciado
+                </span>
+                <span class="accordion-duration">
+                  <i class="far fa-clock"></i> 35 min
+                </span>
+                <i class="fas fa-chevron-down accordion-icon"></i>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                
+                <!-- Container de Vídeo -->
+                <div class="video-container">
+                  <!-- Adicione seu vídeo aqui usando uma das opções acima -->
+                  <div class="video-placeholder">
+                    <i class="fas fa-video video-placeholder-icon"></i>
+                    <p class="video-placeholder-text">
+                      <strong>Vídeo em Breve</strong><br>
+                      Grave seu treinamento e adicione o link aqui
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Descrição do Módulo -->
+                <div class="module-description">
+                  <p>
+                    Tour completo pela interface do professor. Você aprenderá a navegar pela plataforma, 
+                    visualizar dados, baixar relatórios e conduzir aulas coletivas.
+                  </p>
+                </div>
+
+                <!-- Objetivos do Módulo -->
+                <div class="module-objectives">
+                  <h4><i class="fas fa-bullseye"></i> O que você aprenderá:</h4>
+                  <ul>
+                    <li>Onde visualizar o progresso semanal dos alunos</li>
+                    <li>Como identificar tópicos trabalhados e habilidades desenvolvidas</li>
+                    <li>Realizar análises individuais e coletivas de desempenho</li>
+                    <li>Como baixar relatórios para acompanhamento pedagógico</li>
+                    <li>Preparar e conduzir aulas coletivas com a plataforma</li>
+                  </ul>
+                </div>
+
+                <!-- Ações do Módulo -->
+                <div class="module-actions">
+                  <button class="btn btn-primary btn-mark-watched" data-module="3">
+                    <i class="fas fa-check"></i> Marcar como Assistido
+                  </button>
+                  <a href="downloads/materiais-apoio/modulo-3-slides.pdf" class="btn btn-secondary" download="Modulo-3-Blueberry-Slides.pdf">
+                    <i class="fas fa-download"></i> Baixar Slides do Módulo
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- MÓDULO 4 -->
+          <div class="accordion-item">
+            <button class="accordion-header" aria-expanded="false" data-module="4">
+              <div class="accordion-title">
+                <span class="module-number">4</span>
+                <h3 class="accordion-title-text">Rotina Mínima em Sala (5 min, 2x/semana)</h3>
+              </div>
+              <div class="accordion-meta">
+                <span class="module-status not-started">
+                  <i class="far fa-circle"></i> Não iniciado
+                </span>
+                <span class="accordion-duration">
+                  <i class="far fa-clock"></i> 20 min
+                </span>
+                <i class="fas fa-chevron-down accordion-icon"></i>
+              </div>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-content-inner">
+                
+                <!-- Container de Vídeo -->
+                <div class="video-container">
+                  <!-- Adicione seu vídeo aqui usando uma das opções acima -->
+                  <div class="video-placeholder">
+                    <i class="fas fa-video video-placeholder-icon"></i>
+                    <p class="video-placeholder-text">
+                      <strong>Vídeo em Breve</strong><br>
+                      Grave seu treinamento e adicione o link aqui
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Descrição do Módulo -->
+                <div class="module-description">
+                  <p>
+                    Aprenda o ritual simples e eficaz de 5 minutos, 2 vezes por semana, que conecta o trabalho 
+                    individual dos alunos no app com as discussões coletivas em sala de aula.
+                  </p>
+                </div>
+
+                <!-- Objetivos do Módulo -->
+                <div class="module-objectives">
+                  <h4><i class="fas fa-bullseye"></i> Passo a passo do ritual:</h4>
+                  <ol>
+                    <li><strong>Projetar:</strong> Mostre 2 questões do tema da semana na lousa/tela</li>
+                    <li><strong>Perguntar:</strong> "Qual erro é comum aqui?" (promova reflexão coletiva)</li>
+                    <li><strong>Corrigir:</strong> Correção curta, conectando com o que viram no app</li>
+                  </ol>
+                  <p class="mt-md"><strong>Objetivo:</strong> Validar esforço, criar ponte sala ↔ app, identificar misconceptions comuns.</p>
+                </div>
+                </div>
+
+                <!-- Ações do Módulo -->
+                <div class="module-actions">
+                  <button class="btn btn-primary btn-mark-watched" data-module="4">
+                    <i class="fas fa-check"></i> Marcar como Assistido
+                  </button>
+                  <a href="downloads/materiais-apoio/modulo-4-slides.pdf" class="btn btn-secondary" download="Modulo-4-Blueberry-Slides.pdf">
+                    <i class="fas fa-download"></i> Baixar Slides do Módulo
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Resumo de Progresso -->
+        <div class="callout callout-info mt-xl">
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <i class="fas fa-chart-line" style="font-size: 2rem; flex-shrink: 0;"></i>
+            <div style="flex: 1;">
+              <h3 style="margin: 0 0 0.5rem 0; font-size: var(--font-size-md);">Seu Progresso</h3>
+              <div style="background: var(--neutral-300); height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 0.5rem;">
+                <div id="progress-bar" style="background: var(--success); height: 100%; width: 0%; transition: width 0.5s ease;"></div>
+              </div>
+              <p class="mb-0 text-sm">
+                <span id="modules-completed">0</span> de 4 módulos assistidos
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- O QUE NÃO É EXIGIDO NO BRONZE -->
+    <section class="section section-bg-white">
+      <div class="container container-narrow">
+        
+        <div class="callout callout-warning">
+          <h2 style="margin-top: 0;">
+            <i class="fas fa-ban" style="margin-right: 0.5rem;"></i>
+            O que NÃO é exigido no Bronze
+          </h2>
+          <p>
+            Esta certificação respeita o princípio de <strong>progressão formativa</strong>. Os seguintes tópicos <em>não</em> fazem parte do escopo Bronze e serão abordados apenas nos níveis superiores:
+          </p>
+          
+          <ul class="info-list">
+            <li>
+              <strong>Análise avançada de dados pedagógicos</strong> - Métricas detalhadas, dashboards de desempenho e relatórios customizados (Nível Prata)
+            </li>
+            <li>
+              <strong>Personalização profunda de atividades</strong> - Criação de conteúdos customizados e adaptação curricular avançada (Nível Prata)
+            </li>
+            <li>
+              <strong>Formação de multiplicadores</strong> - Capacitação para treinar outros professores e liderar implementação (Nível Ouro)
+            </li>
+            <li>
+              <strong>Estratégias de gestão em rede</strong> - Coordenação de múltiplas turmas e escolas (Nível Ouro)
+            </li>
+          </ul>
+
+          <p class="mb-0" style="font-style: italic; color: var(--neutral-700);">
+            <i class="fas fa-info-circle"></i>
+            Foque em dominar o essencial agora. As competências avançadas estarão disponíveis quando você estiver pronto para o próximo nível.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUPORTE TÉCNICO E REPORTE DE ERROS -->
+    <section class="section section-bg-light">
+      <div class="container container-narrow">
+        
+        <h2>
+          <i class="fas fa-headset" style="color: var(--primary-blue); margin-right: 0.5rem;"></i>
+          Suporte Técnico e Reporte de Erros
+        </h2>
+
+        <p class="text-lg mb-lg">
+          Encontrou algum problema técnico durante sua formação ou uso da plataforma? Nossa equipe está pronta para ajudar.
+        </p>
+
+        <div class="grid grid-2-col" style="gap: 2rem;">
+          
+          <!-- Card Como Reportar -->
+          <div class="card">
+            <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">
+              <i class="fas fa-bug"></i> Como Reportar Erros
+            </h3>
+            <p>Para reportar problemas à equipe <strong>One Click</strong>, siga os passos:</p>
+            <ol style="padding-left: 1.5rem; line-height: 1.8;">
+              <li>Acesse a página de <a href="suporte.html">Suporte Técnico</a></li>
+              <li>Descreva o erro encontrado com detalhes</li>
+              <li>Informe em que tela/funcionalidade ocorreu</li>
+              <li>Se possível, anexe uma captura de tela</li>
+            </ol>
+            <a href="suporte.html" class="btn btn-primary mt-md">
+              <i class="fas fa-question-circle"></i>
+              Acessar Suporte
+            </a>
+          </div>
+
+          <!-- Card Problemas Conhecidos -->
+          <div class="card">
+            <h3 style="color: var(--warning); margin-bottom: 1rem;">
+              <i class="fas fa-exclamation-triangle"></i> Problemas Conhecidos
+            </h3>
+            <p>Alguns problemas já identificados pela equipe:</p>
+            <ul style="padding-left: 1.5rem; line-height: 1.8;">
+              <li><strong>Lentidão da plataforma</strong> - Em correção pela equipe técnica</li>
+              <li><strong>Limitações mobile</strong> - Use navegador no celular como alternativa temporária</li>
+              <li><strong>Sistema de correção</strong> - Melhorias em implementação</li>
+            </ul>
+            <p class="text-muted text-sm mb-0">
+              <i class="fas fa-info-circle"></i>
+              Atualizações são comunicadas via e-mail corporativo
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRÓXIMOS PASSOS -->
+    <section class="section section-bg-white">
+      <div class="container container-narrow">
+        
+        <h2 class="text-center">
+          <i class="fas fa-route" style="color: var(--primary-blue); margin-right: 0.5rem;"></i>
+          Após Concluir o Bronze
+        </h2>
+
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <p class="text-lg mb-lg">
+            Quando você completar esta certificação, desbloqueará acesso ao <strong>Nível Prata</strong>, onde aprofundará suas habilidades pedagógicas e técnicas com o Blueberry Math.
+          </p>
+
+          <div style="background: var(--primary-blue-lightest); padding: 2rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+            <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;">
+              <i class="fas fa-lock-open"></i>
+            </div>
+            <h3 style="color: var(--primary-blue); margin-bottom: 0.5rem;">
+              Desbloqueie a Certificação Prata
+            </h3>
+            <p class="text-muted mb-0">
+              Técnicas avançadas • Análise de dados • Personalização de atividades
+            </p>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+            
+            <!-- Botão Marcar como Concluída -->
+            <button id="btn-complete-bronze" class="btn btn-cta btn-large">
+              <i class="fas fa-check-circle"></i>
+              Marcar Bronze como Concluída
+            </button>
+
+            <!-- Botão Download Certificado (oculto inicialmente) -->
+            <a href="downloads/certificados/certificado-bronze-modelo.pdf" 
+               id="btn-download-certificate" 
+               class="btn btn-primary btn-large" 
+               download="Certificado-Bronze-Blueberry.pdf"
+               style="display: none;">
+              <i class="fas fa-certificate"></i>
+              Baixar Certificado Bronze
+            </a>
+
+            <p class="text-sm text-muted">
+              <i class="fas fa-info-circle"></i>
+              Ao marcar como concluída, você desbloqueará o acesso ao Nível Prata e poderá baixar seu certificado
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO ENTRE PÁGINAS -->
+    <section class="section section-bg-light" style="padding: 2rem 0;">
+      <div class="container container-narrow">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          
+          <a href="index.html" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i>
+            Voltar para Início
+          </a>
+
+          <button class="btn btn-disabled" disabled data-level="prata">
+            Próximo: Certificação Prata
+            <i class="fas fa-arrow-right"></i>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      
+      <div class="footer-content">
+        
+        <!-- Coluna 1: Sobre -->
+        <div>
+          <h3 class="footer-section-title">Sobre a Trilha</h3>
+          <p style="color: var(--neutral-300); line-height: 1.6;">
+            Programa de certificação progressiva desenvolvido para professores SESI, 
+            integrando tecnologia educacional Blueberry Math com práticas pedagógicas comprovadas.
+          </p>
+        </div>
+
+        <!-- Coluna 2: Links Rápidos -->
+        <div>
+          <h3 class="footer-section-title">Links Rápidos</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Início</a></li>
+            <li><a href="bronze.html" class="footer-link">Certificação Bronze</a></li>
+            <li><a href="prata.html" class="footer-link">Certificação Prata</a></li>
+            <li><a href="ouro.html" class="footer-link">Certificação Ouro</a></li>
+            <li><a href="suporte.html" class="footer-link">Suporte Técnico</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Recursos -->
+        <div>
+          <h3 class="footer-section-title">Recursos</h3>
+          <ul class="footer-links">
+            <li><a href="responsavel-pedagogico.html" class="footer-link">Guia do Responsável Pedagógico</a></li>
+            <li><a href="downloads/documentos-oficiais/playbook-ponto-focal.pdf" class="footer-link" download>Playbook do Ponto Focal (PDF)</a></li>
+            <li><a href="downloads/documentos-oficiais/matriz-formacao-blueberry.pdf" class="footer-link" download>Matriz de Formação (PDF)</a></li>
+            <li><a href="suporte.html#faq" class="footer-link">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Contato -->
+        <div>
+          <h3 class="footer-section-title">Contato</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:soporte.brasil@oneclick.es" class="footer-link">
+                <i class="far fa-envelope"></i> soporte.brasil@oneclick.es
+              </a>
+            </li>
+            <li>
+              <span style="color: var(--neutral-300);">
+                <i class="fas fa-building"></i> SESI - Serviço Social da Indústria
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2024 SESI - Serviço Social da Indústria. Todos os direitos reservados.</p>
+        <p class="footer-credits">
+          Desenvolvido por 
+          <a href="https://oneclick.es/pt/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+            <img src="images/logos/logo-oneclick.png" alt="Oneclick" style="height: 20px; width: auto; vertical-align: middle;">
+          </a> 
+          | Blueberry Math
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============================================
+       JAVASCRIPT
+       ============================================ -->
+  <script src="js/main.js"></script>
+  
+  <!-- Script específico da página Bronze -->
+  <script>
+    // ============================================
+    // ACCORDION DE MÓDULOS
+    // ============================================
+    
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+    
+    accordionHeaders.forEach(header => {
+      header.addEventListener('click', function() {
+        const content = this.nextElementSibling;
+        const isActive = this.classList.contains('active');
+        
+        // Fechar todos os accordions
+        document.querySelectorAll('.accordion-header').forEach(h => {
+          h.classList.remove('active');
+          h.setAttribute('aria-expanded', 'false');
+        });
+        
+        document.querySelectorAll('.accordion-content').forEach(c => {
+          c.classList.remove('active');
+        });
+        
+        // Abrir o accordion clicado (se não estava ativo)
+        if (!isActive) {
+          this.classList.add('active');
+          this.setAttribute('aria-expanded', 'true');
+          content.classList.add('active');
+        }
+      });
+    });
+
+    // ============================================
+    // TRACKING DE MÓDULOS ASSISTIDOS
+    // ============================================
+    
+    // Carregar módulos assistidos do localStorage
+    function getWatchedModules() {
+      const watched = localStorage.getItem('bronze_modules_watched');
+      return watched ? JSON.parse(watched) : [];
+    }
+
+    // Salvar módulos assistidos
+    function saveWatchedModules(modules) {
+      localStorage.setItem('bronze_modules_watched', JSON.stringify(modules));
+    }
+
+    // Marcar módulo como assistido
+    const markWatchedButtons = document.querySelectorAll('.btn-mark-watched');
+    
+    markWatchedButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const moduleNum = this.dataset.module;
+        let watchedModules = getWatchedModules();
+        
+        if (!watchedModules.includes(moduleNum)) {
+          watchedModules.push(moduleNum);
+          saveWatchedModules(watchedModules);
+          updateModuleStatus(moduleNum, 'completed');
+          updateProgressBar();
+          
+          // Feedback visual
+          this.innerHTML = '<i class="fas fa-check-double"></i> Módulo Assistido';
+          this.classList.remove('btn-primary');
+          this.classList.add('btn-disabled');
+          this.disabled = true;
+          
+          BlueberryApp.showAlert(
+            `Módulo ${moduleNum} marcado como assistido! Continue para o próximo.`,
+            'success',
+            3000
+          );
+        }
+      });
+    });
+
+    // Atualizar status visual do módulo
+    function updateModuleStatus(moduleNum, status) {
+      const header = document.querySelector(`.accordion-header[data-module="${moduleNum}"]`);
+      const statusBadge = header.querySelector('.module-status');
+      
+      if (status === 'completed') {
+        statusBadge.className = 'module-status completed';
+        statusBadge.innerHTML = '<i class="fas fa-check-circle"></i> Assistido';
+      }
+    }
+
+    // Atualizar barra de progresso
+    function updateProgressBar() {
+      const watchedModules = getWatchedModules();
+      const totalModules = 4;
+      const progress = (watchedModules.length / totalModules) * 100;
+      
+      document.getElementById('progress-bar').style.width = progress + '%';
+      document.getElementById('modules-completed').textContent = watchedModules.length;
+    }
+
+    // Inicializar estado dos módulos ao carregar página
+    window.addEventListener('DOMContentLoaded', function() {
+      const watchedModules = getWatchedModules();
+      
+      watchedModules.forEach(moduleNum => {
+        updateModuleStatus(moduleNum, 'completed');
+        
+        // Desabilitar botão "Marcar como Assistido"
+        const btn = document.querySelector(`.btn-mark-watched[data-module="${moduleNum}"]`);
+        if (btn) {
+          btn.innerHTML = '<i class="fas fa-check-double"></i> Módulo Assistido';
+          btn.classList.remove('btn-primary');
+          btn.classList.add('btn-disabled');
+          btn.disabled = true;
+        }
+      });
+      
+      updateProgressBar();
+    });
+
+    // ============================================
+    // BOTÃO "MARCAR BRONZE COMO CONCLUÍDA"
+    // ============================================
+    
+    // Botão "Marcar como Concluída"
+    document.getElementById('btn-complete-bronze').addEventListener('click', function() {
+      // Marcar Bronze como completada
+      BlueberryApp.markLevelAsCompleted('bronze');
+      
+      // Atualizar estado da navegação
+      BlueberryApp.updateNavigationState();
+      
+      // Feedback visual
+      this.innerHTML = '<i class="fas fa-check-double"></i> Bronze Concluída!';
+      this.classList.remove('btn-cta');
+      this.classList.add('btn-disabled');
+      this.disabled = true;
+      
+      // Mostrar alerta de sucesso
+      BlueberryApp.showAlert(
+        '🎉 Parabéns! Você completou a Certificação Bronze. A Certificação Prata foi desbloqueada!',
+        'success',
+        8000
+      );
+      
+      // Scroll suave para o topo após 2 segundos
+      setTimeout(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }, 2000);
+    });
+
+    // Verificar se Bronze já está completa ao carregar a página
+    window.addEventListener('DOMContentLoaded', function() {
+      if (BlueberryApp.hasCompletedLevel('bronze')) {
+        const btn = document.getElementById('btn-complete-bronze');
+        btn.innerHTML = '<i class="fas fa-check-double"></i> Bronze Concluída!';
+        btn.classList.remove('btn-cta');
+        btn.classList.add('btn-disabled');
+        btn.disabled = true;
+      }
+    });
+  </script>
+
+</body>
+</html>

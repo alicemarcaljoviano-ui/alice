@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Blueberry Math + SESI</title>
+  
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+  
+  <!-- Blueberry Backend -->
+  <script src="js/blueberry-backend.js"></script>
+  
+  <!-- Seu CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0052CC 0%, #003D99 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 20px;
+    }
+    
+    .login-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 82, 204, 0.3);
+      padding: 48px;
+      max-width: 450px;
+      width: 100%;
+    }
+    
+    .login-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    
+    .login-header h1 {
+      color: #0052CC;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    
+    .login-header p {
+      color: #42526E;
+      font-size: 16px;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-group label {
+      display: block;
+      color: #172B4D;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #DFE1E6;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: #0052CC;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+    
+    .btn-primary {
+      background: #0052CC;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #003D99;
+    }
+    
+    .btn-primary:disabled {
+      background: #DFE1E6;
+      cursor: not-allowed;
+    }
+    
+    .btn-secondary {
+      background: #F4F5F7;
+      color: #172B4D;
+    }
+    
+    .btn-secondary:hover {
+      background: #DFE1E6;
+    }
+    
+    .login-footer {
+      text-align: center;
+      margin-top: 24px;
+      color: #6B778C;
+      font-size: 14px;
+    }
+    
+    .login-footer a {
+      color: #0052CC;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .login-footer a:hover {
+      text-decoration: underline;
+    }
+    
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    
+    .alert-error {
+      background: #FFEBE6;
+      color: #DE350B;
+      border: 1px solid #DE350B;
+    }
+    
+    .alert-success {
+      background: #E3FCEF;
+      color: #00875A;
+      border: 1px solid #00875A;
+    }
+    
+    .divider {
+      text-align: center;
+      margin: 24px 0;
+      position: relative;
+    }
+    
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #DFE1E6;
+    }
+    
+    .divider span {
+      background: white;
+      padding: 0 16px;
+      position: relative;
+      color: #6B778C;
+      font-size: 14px;
+    }
+    
+    .logo-container {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    
+    .logo-container img {
+      max-height: 50px;
+      margin: 0 8px;
+    }
+    
+    @media (max-width: 768px) {
+      .login-container {
+        padding: 32px 24px;
+      }
+      
+      .login-header h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="login-container">
+    <!-- Logos -->
+    <div class="logo-container">
+      <img src="images/logos/logo-blueberry.png" alt="Blueberry Math">
+      <span style="color: #0052CC; font-size: 20px; font-weight: 700;">+</span>
+      <img src="images/logos/logo-sesi.png" alt="SESI">
+    </div>
+    
+    <!-- Cabeçalho -->
+    <div class="login-header">
+      <h1>Bem-vindo(a) de volta!</h1>
+      <p>Acesse sua conta para continuar</p>
+    </div>
+    
+    <!-- Alerta de erro (inicialmente oculto) -->
+    <div id="alert-container"></div>
+    
+    <!-- Formulário de Login -->
+    <form id="login-form">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="seu.email@sesi.org.br"
+          required
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="Digite sua senha"
+          required
+        >
+      </div>
+      
+      <button type="submit" class="btn btn-primary" id="login-btn">
+        Entrar
+      </button>
+    </form>
+    
+    <!-- Divisor -->
+    <div class="divider">
+      <span>ou</span>
+    </div>
+    
+    <!-- Botão Criar Conta -->
+    <button type="button" class="btn btn-secondary" id="register-btn">
+      Criar Nova Conta
+    </button>
+    
+    <!-- Footer -->
+    <div class="login-footer">
+      <a href="#" id="forgot-password">Esqueci minha senha</a>
+      <p style="margin-top: 16px;">
+        <a href="index.html">← Voltar para a página inicial</a>
+      </p>
+    </div>
+  </div>
+  
+  <script>
+    // Aguardar carregamento do DOM
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      const loginForm = document.getElementById('login-form');
+      const loginBtn = document.getElementById('login-btn');
+      const registerBtn = document.getElementById('register-btn');
+      const forgotPasswordLink = document.getElementById('forgot-password');
+      const alertContainer = document.getElementById('alert-container');
+      
+      // Função para exibir alertas
+      function showAlert(message, type = 'error') {
+        const alertClass = type === 'error' ? 'alert-error' : 'alert-success';
+        alertContainer.innerHTML = `
+          <div class="alert ${alertClass}">
+            ${message}
+          </div>
+        `;
+        
+        // Auto-ocultar após 5 segundos
+        setTimeout(() => {
+          alertContainer.innerHTML = '';
+        }, 5000);
+      }
+      
+      // Verificar se usuário já está logado
+      if (window.BlueberryBackend) {
+        window.BlueberryBackend.auth.onAuthStateChanged(function(user) {
+          if (user) {
+            // Usuário já está logado, redirecionar
+            window.location.href = 'index.html';
+          }
+        });
+      }
+      
+      // Evento de submit do formulário
+      loginForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        
+        // Validação básica
+        if (!email || !password) {
+          showAlert('Por favor, preencha todos os campos.');
+          return;
+        }
+        
+        // Desabilitar botão durante o login
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Entrando...';
+        
+        try {
+          // Verificar se o backend está disponível
+          if (!window.BlueberryBackend) {
+            throw new Error('Sistema de autenticação não está disponível.');
+          }
+          
+          // Fazer login
+          const userCredential = await window.BlueberryBackend.auth.signInWithEmailAndPassword(email, password);
+          
+          // Login bem-sucedido
+          showAlert('Login realizado com sucesso! Redirecionando...', 'success');
+          
+          // Redirecionar após 1 segundo
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+          
+        } catch (error) {
+          console.error('Erro no login:', error);
+          
+          // Mensagens de erro amigáveis
+          let errorMessage = 'Erro ao fazer login. Tente novamente.';
+          
+          if (error.code === 'auth/user-not-found') {
+            errorMessage = 'Usuário não encontrado. Verifique o e-mail.';
+          } else if (error.code === 'auth/wrong-password') {
+            errorMessage = 'Senha incorreta. Tente novamente.';
+          } else if (error.code === 'auth/invalid-email') {
+            errorMessage = 'E-mail inválido. Verifique o formato.';
+          } else if (error.code === 'auth/too-many-requests') {
+            errorMessage = 'Muitas tentativas. Aguarde alguns minutos.';
+          }
+          
+          showAlert(errorMessage);
+          
+          // Reabilitar botão
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Entrar';
+        }
+      });
+      
+      // Botão Criar Nova Conta
+      registerBtn.addEventListener('click', function() {
+        // Redirecionar para página de registro (a ser criada)
+        alert('Funcionalidade de registro em desenvolvimento.\n\nPor enquanto, solicite uma conta ao administrador.');
+      });
+      
+      // Esqueci minha senha
+      forgotPasswordLink.addEventListener('click', async function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value.trim();
+        
+        if (!email) {
+          showAlert('Digite seu e-mail no campo acima para recuperar a senha.');
+          return;
+        }
+        
+        try {
+          if (!window.BlueberryBackend) {
+            throw new Error('Sistema não disponível.');
+          }
+          
+          await window.BlueberryBackend.auth.sendPasswordResetEmail(email);
+          showAlert('E-mail de recuperação enviado! Verifique sua caixa de entrada.', 'success');
+          
+        } catch (error) {
+          console.error('Erro ao recuperar senha:', error);
+          
+          let errorMessage = 'Erro ao enviar e-mail de recuperação.';
+          
+          if (error.code === 'auth/user-not-found') {
+            errorMessage = 'E-mail não cadastrado no sistema.';
+          } else if (error.code === 'auth/invalid-email') {
+            errorMessage = 'E-mail inválido. Verifique o formato.';
+          }
+          
+          showAlert(errorMessage);
+        }
+      });
+      
+    });
+  </script>
+  
+</body>
+</html>
